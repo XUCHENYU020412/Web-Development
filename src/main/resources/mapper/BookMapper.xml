@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.library.mapper.BookMapper">
+
+    <!-- ResultMap definition -->
+    <resultMap id="bookResultMap" type="com.library.entity.Book">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="author" column="author"/>
+        <result property="isbn" column="isbn"/>
+        <result property="publisher" column="publisher"/>
+        <result property="publishDate" column="publish_date"/>
+        <result property="status" column="status"/>
+        <result property="inventory" column="inventory"/>
+        <result property="totalBorrowed" column="total_borrowed"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <!-- Find all books -->
+    <select id="findAll" resultMap="bookResultMap">
+        SELECT id, title, author, isbn, publisher, publish_date, status, inventory, total_borrowed, created_at, updated_at
+        FROM books
+        ORDER BY id DESC
+    </select>
+
+    <select id="findAllOrderByBorrowedDesc" resultMap="bookResultMap">
+        SELECT id, title, author, isbn, publisher, publish_date, status, inventory, total_borrowed, created_at, updated_at
+        FROM books
+        ORDER BY total_borrowed DESC, id ASC
+    </select>
+
+    <!-- Find book by ID -->
+    <select id="findById" parameterType="java.lang.Integer" resultMap="bookResultMap">
+        SELECT id, title, author, isbn, publisher, publish_date, status, inventory, total_borrowed, created_at, updated_at
+        FROM books
+        WHERE id = #{id}
+    </select>
+
+    <!-- Insert book -->
+    <insert id="insert" parameterType="com.library.entity.Book" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO books (title, author, isbn, publisher, publish_date, status, inventory, total_borrowed)
+        VALUES (#{title}, #{author}, #{isbn}, #{publisher}, #{publishDate}, #{status}, #{inventory}, #{totalBorrowed})
+    </insert>
+
+    <!-- Update book -->
+    <update id="update" parameterType="com.library.entity.Book">
+        UPDATE books
+        SET title = #{title},
+            author = #{author},
+            isbn = #{isbn},
+            publisher = #{publisher},
+            publish_date = #{publishDate},
+            status = #{status},
+            inventory = #{inventory},
+            total_borrowed = #{totalBorrowed}
+        WHERE id = #{id}
+    </update>
+
+    <!-- Delete book -->
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        DELETE FROM books
+        WHERE id = #{id}
+    </delete>
+
+    <update id="updateInventoryAndBorrowed">
+        UPDATE books
+        SET inventory = #{inventory},
+            total_borrowed = #{totalBorrowed},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+    </update>
+
+</mapper>
+

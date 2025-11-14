@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: library_management
+  datasource:
+    url: jdbc:mysql://localhost:3306/library_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 1
+      minimum-idle: 1
+      connection-timeout: 30000
+  sql:
+    init:
+      mode: never  # Disable auto-initialization; handled manually by DatabaseInitializer
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+  mail:
+    host: smtp.example.com  # TODO: Replace with real SMTP host
+    port: 587
+    username: your-username
+    password: your-password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+security:
+  jwt:
+    secret: "Zmfrzlcnldrkeyfmkrlbwnq1234567890abcdEFGHijklMNOPQRSTUVWX"
+    expiration: 86400000  # 24 hours
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.library.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+notifications:
+  mail:
+    enabled: true
+    from: no-reply@library-system.local
+    reminder-subject: Library Borrow Reminder
+
